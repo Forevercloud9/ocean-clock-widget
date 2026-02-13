@@ -1,0 +1,90 @@
+:root {
+    --primary-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    background-image: url('ocean_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-color);
+}
+
+/* Glassmorphism Clock Container */
+.clock-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    padding: 40px 60px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.clock {
+    font-size: 6rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.colon {
+    font-size: 4rem;
+    margin: 0 10px;
+    opacity: 0.8;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+#ampm {
+    font-size: 2rem;
+    margin-left: 15px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.date {
+    margin-top: 10px;
+    font-size: 1.5rem;
+    font-weight: 200;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    /* Added for better readability on real image */
+}
